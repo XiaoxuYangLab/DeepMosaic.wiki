@@ -84,4 +84,8 @@ We assessed the performance of DeepMosaic on a large-scale tumor dataset. We dow
 
 11. Q: How to resolve the dependency issues for DeepMosaic most efficiently?
     
-    A: We now provide a [singularity image](https://cloud.sylabs.io/library/arzoopatel5/deepmosaic/deepmosaic). For DeepMosaic which will resolve the dependency issue most efficiently. The current singularity is only built for GRCh37 with the current best-performing model. However, we provide tutorials how user can train/import customized models using singularity.
+    A: We now provide a [singularity image](https://cloud.sylabs.io/library/arzoopatel5/deepmosaic/deepmosaic). For DeepMosaic which will resolve the dependency issue most efficiently. The current singularity is only built for GRCh37 with the current best-performing model. However, we provide tutorials on how users can train/import customized models using singularity.
+
+12. Q: Why is my result on the demo data slightly different from the provided demo outputs?
+
+    A: Depending on the machine, if you are using CPU or GPU, the output scores from the neural network will vary at ~ 0.1%, and this won't significantly affect the decision of the final output. Larger differences are seen because of the different software versions. Thus we recommend that user choose the singularity image.
