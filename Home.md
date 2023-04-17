@@ -76,4 +76,9 @@ We assessed the performance of DeepMosaic on a large-scale tumor dataset. We dow
 
 9. Q: Can I use DeepMosaic for existing low-depth sequencing data (WGS or WES)?
 
-   A: Yeah we have trained the models with low-depth input. According to [a recent benchmark analysis](https://www.researchsquare.com/article/rs-871399/v1), DeepMosaic performs better at lower depth.
+   A: Yeah we have trained the models with low-depth input. According to [a recent benchmark analysis](https://www.researchsquare.com/article/rs-871399/v1), DeepMosaic performs better at a lower depth.
+
+10. Q: How should I prepare the input bam file for DeepMosaic?
+
+    A: DeepMosaic, similar to other mosaic callers such as MosaicForecast or MosaicHunter, requires sorted, realigned, and BQSRed bam files. You can follow the [BSMN common pipeline](https://github.com/bsmn/bsmn-pipeline) or [this pipeline for GRCh37](https://github.com/shishenyxx/Adult_brain_somatic_mosaicism/tree/master/pipelines/WGS_processing_pipeline). Note that as the current GATK4 requires MuTect2 and Haplotypecaller for SNV calling, and they built indel realignment internally, the GATK4 best practice does not include indel realign any more, if you want to use 3rd party tools that do not internally has indel alignment function, you should follow these pipelines.
+
