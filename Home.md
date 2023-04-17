@@ -80,5 +80,8 @@ We assessed the performance of DeepMosaic on a large-scale tumor dataset. We dow
 
 10. Q: How should I prepare the input bam file for DeepMosaic?
 
-    A: DeepMosaic, similar to other mosaic callers such as MosaicForecast or MosaicHunter, requires sorted, realigned, and BQSRed bam files. You can follow the [BSMN common pipeline](https://github.com/bsmn/bsmn-pipeline) or [this pipeline for GRCh37](https://github.com/shishenyxx/Adult_brain_somatic_mosaicism/tree/master/pipelines/WGS_processing_pipeline). Note that as the current GATK4 requires MuTect2 and Haplotypecaller for SNV calling, and they built indel realignment internally, the GATK4 best practice does not include indel realign any more, if you want to use 3rd party tools that do not internally has indel alignment function, you should follow these pipelines.
+    A: DeepMosaic, similar to other mosaic callers such as MosaicForecast or MosaicHunter, requires sorted, realigned, and BQSRed bam files. You can follow the [BSMN common pipeline](https://github.com/bsmn/bsmn-pipeline) or [this pipeline for GRCh37](https://github.com/shishenyxx/Adult_brain_somatic_mosaicism/tree/master/pipelines/WGS_processing_pipeline). Note that as the current GATK4 requires MuTect2 and Haplotypecaller for SNV calling, and they built indel realignment internally, the GATK4 best practice does not include indel realign any more, if you want to use 3rd party tools that do not internally have indel alignment function, you should follow these pipelines.
 
+11. Q: How to resolve the dependency issues for DeepMosaic most efficiently?
+    
+    A: We now provide a [singularity image](https://cloud.sylabs.io/library/arzoopatel5/deepmosaic/deepmosaic). For DeepMosaic which will resolve the dependency issue most efficiently. The current singularity is only built for GRCh37 with the current best-performing model. However, we provide tutorials how user can train/import customized models using singularity.
