@@ -89,3 +89,7 @@ We assessed the performance of DeepMosaic on a large-scale tumor dataset. We dow
 12. Q: Why is my result on the demo data slightly different from the provided demo outputs?
 
     A: Depending on the machine, if you are using CPU or GPU, the output scores from the neural network will vary at ~ 0.1%, and this won't significantly affect the decision of the final output. Larger differences are seen because of the different software versions. Thus we recommend that user choose the singularity image.
+
+13. Q: I found NAs in the prediction output?
+
+    A: Please first check if the demo input work for you. If you are using the correct genome and annotation versions (same as your vcf coordinate), then either you have low-quality calls (such as lots of Ns in the bam) or some of the annotations/feature extractions are not matching.
