@@ -93,3 +93,7 @@ We assessed the performance of DeepMosaic on a large-scale tumor dataset. We dow
 13. Q: I found NAs in the prediction output?
 
     A: Please first check if the demo input work for you. If you are using the correct genome and annotation versions (same as your vcf coordinate), then either you have low-quality calls (such as lots of Ns in the bam) or some of the annotations/feature extractions are not matching.
+
+14. Q: How to custom genome build for donor-specific assemblies or non-human diploid organisms?
+
+    A: DeepMosaic v1.2.0 adds custom genome-build support. Users can run --build custom by providing a matching reference FASTA, repeat BED, and segdup BED file. Note that, as custom genome-build disabled empirical filters, a >3% difference in prediction label is observed, and most of them are related to mosaic labels. v1.2.0 also supports configurable prediction depth_fraction thresholds. For prediction, users can adjust the values of --min-depth-fraction and --max-depth-fraction.
